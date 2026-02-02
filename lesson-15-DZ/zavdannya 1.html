@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Футбольне поле</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #field {
+            width: 100vw;
+            height: 100vh;
+            background: green;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        #ball {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #fff, #000);
+            border-radius: 50%;
+            position: absolute;
+            left: calc(50% - 50px);
+            top: calc(50% - 50px);
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div id="field">
+    <div id="ball"></div>
+</div>
+
+<script>
+    const field = document.getElementById("field");
+    const ball = document.getElementById("ball");
+
+    const ballSize = 100;
+    const radius = ballSize / 2;
+
+    field.addEventListener("click", (event) => {
+        const fieldRect = field.getBoundingClientRect();
+
+        let x = event.clientX - fieldRect.left;
+        let y = event.clientY - fieldRect.top;
+
+        x = Math.max(radius, Math.min(x, fieldRect.width - radius));
+        y = Math.max(radius, Math.min(y, fieldRect.height - radius));
+
+        ball.style.left = (x - radius) + "px";
+        ball.style.top = (y - radius) + "px";
+    });
+</script>
+
+</body>
+</html>

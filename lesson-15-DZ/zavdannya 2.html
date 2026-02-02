@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Введення імені</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 250px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Введіть ім'я</h2>
+
+<input type="text" id="nameInput" placeholder="Ваше ім'я">
+<div id="message"></div>
+
+<script>
+    const input = document.getElementById("nameInput");
+    const message = document.getElementById("message");
+
+    const minLength = 3;
+    const maxLength = 20;
+
+    input.addEventListener("input", () => {
+        let value = input.value;
+
+        value = value.replace(/[0-9]/g, "");
+
+        value = value.replace(/[!@#\$%\^\&*\)\(+=._-]+/g, "");
+
+        input.value = value;
+
+        if (value.length < minLength) {
+            message.textContent = `Ім'я повинно містити щонайменше ${minLength} символи`;
+            message.className = "error";
+        } else if (value.length > maxLength) {
+            message.textContent = `Ім'я не повинно перевищувати ${maxLength} символів`;
+            message.className = "error";
+        } else {
+            message.textContent = "Ім'я введено коректно";
+            message.className = "success";
+        }
+    });
+</script>
+
+</body>
+</html>
